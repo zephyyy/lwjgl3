@@ -1247,6 +1247,7 @@
         <element name="linux-arm64-content" optional="true"/>
         <element name="linux-arm32-content" optional="true"/>
         <element name="linux-ppc64le-content" optional="true"/>
+        <element name="linux-ppc64-content" optional="true"/>
         <element name="linux-riscv64-content" optional="true"/>
         <element name="macos-content" optional="true"/>
         <element name="macos-arm64-content" optional="true"/>
@@ -1283,6 +1284,9 @@
 
                 <get-release platform="linux" arch="ppc64le" file="lib@{native-library}.so" if:set="auto-natives"/>
                 <get-release platform="linux" arch="ppc64le" file="lib@{native-library}.so.git" if:set="git-revision"/>
+
+                <get-release platform="linux" arch="ppc64" file="lib@{native-library}.so" if:set="auto-natives"/>
+                <get-release platform="linux" arch="ppc64" file="lib@{native-library}.so.git" if:set="git-revision"/>
 
                 <get-release platform="linux" arch="riscv64" file="lib@{native-library}.so" if:set="auto-natives"/>
                 <get-release platform="linux" arch="riscv64" file="lib@{native-library}.so.git" if:set="git-revision"/>
@@ -1360,6 +1364,9 @@
                     <natives-jar name="@{name}" title="@{title}" platform="linux-ppc64le" path="linux/ppc64le" type="so">
                         <linux-ppc64le-content/>
                     </natives-jar>
+                    <natives-jar name="@{name}" title="@{title}" platform="linux-ppc64" path="linux/ppc64" type="so">
+                        <linux-ppc64-content/>
+                    </natives-jar>
                     <natives-jar name="@{name}" title="@{title}" platform="linux-riscv64" path="linux/riscv64" type="so">
                         <linux-riscv64-content/>
                     </natives-jar>
@@ -1393,6 +1400,7 @@
         <element name="linux-arm64" optional="true"/>
         <element name="linux-arm32" optional="true"/>
         <element name="linux-ppc64le" optional="true"/>
+        <element name="linux-ppc64" optional="true"/>
         <element name="linux-riscv64" optional="true"/>
         <element name="macos" optional="true"/>
         <element name="macos-arm64" optional="true"/>
@@ -1423,6 +1431,7 @@
                 <linux-arm64-content><linux-arm64/></linux-arm64-content>
                 <linux-arm32-content><linux-arm32/></linux-arm32-content>
                 <linux-ppc64le-content><linux-ppc64le/></linux-ppc64le-content>
+                <linux-ppc64-content><linux-ppc64/></linux-ppc64-content>
                 <linux-riscv64-content><linux-riscv64/></linux-riscv64-content>
                 <macos-content><macos/></macos-content>
                 <macos-arm64-content><macos-arm64/></macos-arm64-content>
@@ -1660,6 +1669,10 @@
                 <get-release platform="linux" arch="ppc64le" file="libassimp.so.git"/>
                 <get-release platform="linux" arch="ppc64le" file="libdraco.so"/>
 
+                <get-release platform="linux" arch="ppc64" file="libassimp.so"/>
+                <get-release platform="linux" arch="ppc64" file="libassimp.so.git"/>
+                <get-release platform="linux" arch="ppc64" file="libdraco.so"/>
+
                 <get-release platform="linux" arch="riscv64" file="libassimp.so"/>
                 <get-release platform="linux" arch="riscv64" file="libassimp.so.git"/>
                 <get-release platform="linux" arch="riscv64" file="libdraco.so"/>
@@ -1704,6 +1717,9 @@
                 <get-release platform="linux" arch="ppc64le" file="libbgfx.so"/>
                 <get-release platform="linux" arch="ppc64le" file="libbgfx.so.git"/>
 
+                <get-release platform="linux" arch="ppc64" file="libbgfx.so"/>
+                <get-release platform="linux" arch="ppc64" file="libbgfx.so.git"/>
+
                 <get-release platform="linux" arch="riscv64" file="libbgfx.so"/>
                 <get-release platform="linux" arch="riscv64" file="libbgfx.so.git"/>
 
@@ -1747,6 +1763,9 @@
 
                 <get-release platform="linux" arch="ppc64le" file="libglfw.so"/>
                 <get-release platform="linux" arch="ppc64le" file="libglfw.so.git"/>
+
+                <get-release platform="linux" arch="ppc64" file="libglfw.so"/>
+                <get-release platform="linux" arch="ppc64" file="libglfw.so.git"/>
 
                 <get-release platform="linux" arch="riscv64" file="libglfw.so"/>
                 <get-release platform="linux" arch="riscv64" file="libglfw.so.git"/>
@@ -1793,6 +1812,7 @@
                 <get-release platform="linux" arch="arm64" file="libktx.so"/>
                 <get-release platform="linux" arch="arm32" file="libktx.so"/>
                 <get-release platform="linux" arch="ppc64le" file="libktx.so"/>
+                <get-release platform="linux" arch="ppc64" file="libktx.so"/>
                 <get-release platform="linux" arch="riscv64" file="libktx.so"/>
 
                 <get-release platform="macos" arch="x64" file="libktx.dylib"/>
@@ -1830,6 +1850,7 @@
                 <get-release platform="linux" arch="arm64" file="liblwjgl_nfd_portal.so"/>
                 <get-release platform="linux" arch="arm32" file="liblwjgl_nfd_portal.so"/>
                 <get-release platform="linux" arch="ppc64le" file="liblwjgl_nfd_portal.so"/>
+                <get-release platform="linux" arch="ppc64" file="liblwjgl_nfd_portal.so"/>
                 <get-release platform="linux" arch="riscv64" file="liblwjgl_nfd_portal.so"/>
             </natives>
         </release-module>
@@ -1857,6 +1878,9 @@
 
                 <get-release platform="linux" arch="ppc64le" file="libopenal.so"/>
                 <get-release platform="linux" arch="ppc64le" file="libopenal.so.git"/>
+
+                <get-release platform="linux" arch="ppc64" file="libopenal.so"/>
+                <get-release platform="linux" arch="ppc64" file="libopenal.so.git"/>
 
                 <get-release platform="linux" arch="riscv64" file="libopenal.so"/>
                 <get-release platform="linux" arch="riscv64" file="libopenal.so.git"/>
@@ -1905,6 +1929,9 @@
                 <get-release platform="linux" arch="ppc64le" file="libopenxr_loader.so"/>
                 <get-release platform="linux" arch="ppc64le" file="libopenxr_loader.so.git"/>
 
+                <get-release platform="linux" arch="ppc64" file="libopenxr_loader.so"/>
+                <get-release platform="linux" arch="ppc64" file="libopenxr_loader.so.git"/>
+
                 <get-release platform="linux" arch="riscv64" file="libopenxr_loader.so"/>
                 <get-release platform="linux" arch="riscv64" file="libopenxr_loader.so.git"/>
 
@@ -1934,6 +1961,7 @@
                 <get-release platform="linux" arch="arm64" file="liblwjgl_remotery.so"/>
                 <get-release platform="linux" arch="arm32" file="liblwjgl_remotery.so"/>
                 <get-release platform="linux" arch="ppc64le" file="liblwjgl_remotery.so"/>
+                <get-release platform="linux" arch="ppc64" file="liblwjgl_remotery.so"/>
                 <get-release platform="linux" arch="riscv64" file="liblwjgl_remotery.so"/>
 
                 <get-release platform="macos" arch="x64" file="liblwjgl_remotery.dylib"/>
